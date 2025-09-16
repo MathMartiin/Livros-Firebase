@@ -44,7 +44,6 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import com.matheusmartin.livrosfirebase.datasource.DataSource
 import com.matheusmartin.livrosfirebase.ui.theme.Pink40
-import com.matheusmartin.livrosfirebase.ui.theme.Purple40
 import com.matheusmartin.livrosfirebase.ui.theme.Purple400
 import kotlinx.coroutines.launch
 
