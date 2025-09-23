@@ -52,7 +52,7 @@ fun Login(navController: NavController){
 
     var Auth = Authentication()
     if (Auth.verificaLogado()){
-        navController.navigate("ListaTarefa")
+        navController.navigate("ListaLivro")
     }
 
     val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
