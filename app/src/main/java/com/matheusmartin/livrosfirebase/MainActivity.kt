@@ -15,9 +15,11 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.matheusmartin.livrosfirebase.ui.theme.LivrosFirebaseTheme
+import com.matheusmartin.livrosfirebase.view.Cadastro
 import com.matheusmartin.livrosfirebase.view.CadastroLivro
 import com.matheusmartin.livrosfirebase.view.InformacaoLivro
 import com.matheusmartin.livrosfirebase.view.ListaLivro
+import com.matheusmartin.livrosfirebase.view.Login
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -26,7 +28,13 @@ class MainActivity : ComponentActivity() {
         setContent {
             LivrosFirebaseTheme {
                 val navController = rememberNavController()
-                NavHost(navController, startDestination = "CadastroLivro") {
+                NavHost(navController, startDestination = "Login") {
+                    composable(route = "Login"){
+                        Login(navController)
+                    }
+                    composable(route = "Cadastro"){
+                        Cadastro(navController)
+                    }
                     composable(route = "CadastroLivro") {
                         CadastroLivro(navController)
                     }
