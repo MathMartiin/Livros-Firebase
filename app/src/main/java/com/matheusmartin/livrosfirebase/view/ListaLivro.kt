@@ -92,7 +92,7 @@ fun ListaLivro(navController: NavController){
             Scaffold(modifier = Modifier.fillMaxSize(),
                 topBar = {
                     TopAppBar(
-                        title = { Text("Lista de Tarefas") },
+                        title = { Text("Lista de Livros") },
                         colors = TopAppBarDefaults.topAppBarColors(
                             containerColor = Purple400,
                             titleContentColor = Color.White
