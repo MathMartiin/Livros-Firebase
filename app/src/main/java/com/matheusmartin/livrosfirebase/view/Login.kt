@@ -131,7 +131,7 @@ fun Login(navController: NavController){
                         if(email.isNotBlank() and senha.isNotBlank()) {
                             Auth.login(email, senha){ resultado ->
                                 if (resultado == "ok") {
-                                    navController.navigate("ListaTarefa")
+                                    navController.navigate("ListaLivro")
                                 } else {
                                     mensagem = resultado
                                 }

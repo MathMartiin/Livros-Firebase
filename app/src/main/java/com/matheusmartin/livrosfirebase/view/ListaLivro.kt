@@ -12,6 +12,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material3.BottomAppBar
@@ -42,10 +43,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
+
+import com.google.rpc.context.AttributeContext.Auth
+import com.matheusmartin.livrosfirebase.datasource.Authentication
 import com.matheusmartin.livrosfirebase.datasource.DataSource
 import com.matheusmartin.livrosfirebase.ui.theme.Pink40
 import com.matheusmartin.livrosfirebase.ui.theme.Purple400
 import kotlinx.coroutines.launch
+
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -54,7 +59,7 @@ fun ListaLivro(navController: NavController){
     val dataSource = DataSource()
     var listaLivros by remember { mutableStateOf(listOf<Map<String, Any>>()) }
     var mensagem by remember { mutableStateOf("") }
-
+    val Auth = Authentication()
     var scope = rememberCoroutineScope()
 
     //Carregar lista ao abrir a tela
@@ -72,6 +77,29 @@ fun ListaLivro(navController: NavController){
             ModalDrawerSheet {
                 Text("Livros", modifier = Modifier.padding(16.dp))
                 HorizontalDivider()
+
+                NavigationDrawerItem(
+                    label = { Text("Usuário", fontWeight = FontWeight.Bold) },
+                    selected = false,
+                    onClick = { }
+                )
+                NavigationDrawerItem(
+                    label = { Text(Auth.user?.email.toString()) },
+                    selected = false,
+                    onClick = { }
+                )
+                NavigationDrawerItem(
+                    label = { Text( "Logout") },
+                    selected = false,
+                    icon = { Icon(Icons.Default.Close, contentDescription = "")} ,
+                    onClick = {
+                        Auth.logout()
+                        navController.navigate("Login")
+                    }
+                )
+
+                HorizontalDivider()
+                Text("Menu de Opções", modifier = Modifier.padding(16.dp), fontWeight = FontWeight.Bold)
                 NavigationDrawerItem(
                     label = { Text(text = "Lista de Livros") },
                     selected = false,
@@ -122,7 +150,7 @@ fun ListaLivro(navController: NavController){
                     }
                 },
                 floatingActionButton = {
-                    FloatingActionButton(onClick = { navController.navigate("CadastroTarefa") }) {
+                    FloatingActionButton(onClick = { navController.navigate("CadastroLivro") }) {
                         Icon(Icons.Default.Add, contentDescription = "Adicionar")
                     }
                 }
